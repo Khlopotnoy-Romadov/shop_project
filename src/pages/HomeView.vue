@@ -1,7 +1,7 @@
 <template>
-  <HeroSection />
+  <AboutSection />
 </template>
 
 <script setup>
-import HeroSection from '../components/home/HeroSection.vue'
+import AboutSection from '../components/home/AboutSection.vue'
 </script>
