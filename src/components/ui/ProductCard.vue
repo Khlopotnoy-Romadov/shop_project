@@ -1,0 +1,26 @@
+<template>
+    <RouterLink to="/product/1"
+        class="block rounded-2xl border border-zinc-200 p-4 transition hover:border-brand-500 dark:border-white/10">
+        <div class="relative grid aspect-square place-items-center rounded-xl bg-zinc-100 text-5xl dark:bg-white/5">
+            <span v-if="badge"
+                class="absolute left-2 top-2 rounded-md bg-brand-500 px-2 py-0.5 text-xs font-semibold text-white">
+                {{ badge }}
+            </span>
+        </div>
+
+        <h3 class="mt-4 font-semibold">{{ product.name }}</h3>
+        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ product.desc }}</p>
+
+        <div class="mt-3 flex items-center justify-between">
+            <span class="font-display font-bold">{{ product.price }}</span>
+            <span v-if="product.rating" class="text-sm text-zinc-500">★ {{ product.rating }}</span>
+        </div>
+    </RouterLink>
+</template>
+
+<script setup>
+defineProps({
+    product: { type: Object, required: true },
+    badge: { type: String, default: '' },
+})
+</script>
