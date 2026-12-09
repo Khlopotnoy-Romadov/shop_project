@@ -2,7 +2,7 @@
   <header
     class="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-graphite-900/80">
     <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:px-8">
-    
+
       <button class="text-xl lg:hidden" @click="menuOpen = true">☰</button>
 
       <RouterLink to="/" class="font-display text-xl font-bold">SHOP</RouterLink>
@@ -60,6 +60,20 @@
       <RouterLink v-for="item in mainNav" :key="item.to" :to="item.to"
         class="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-white/5" @click="menuOpen = false">
         {{ item.title }}
+      </RouterLink>
+
+      <div class="my-3 h-px bg-zinc-200 dark:bg-white/10"></div>
+
+      <RouterLink to="/basket"
+        class="block rounded-lg bg-amber-500 px-3 py-2.5 text-center text-sm font-semibold text-white"
+        @click="menuOpen = false">
+        Корзина
+      </RouterLink>
+
+      <RouterLink to="/login"
+        class="mt-2 block rounded-lg bg-brand-500 px-3 py-2.5 text-center text-sm font-semibold text-white"
+        @click="menuOpen = false">
+        Войти
       </RouterLink>
     </div>
   </div>
