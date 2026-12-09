@@ -6,9 +6,9 @@
 
             <div class="mt-6 grid gap-10 lg:grid-cols-2">
 
-                <div class="grid aspect-square place-items-center rounded-3xl bg-zinc-100 text-[9rem] dark:bg-white/5">
-                    img</div>
-
+                <div class="aspect-square overflow-hidden rounded-3xl bg-zinc-100 dark:bg-white/5">
+                    <ProductImage :src="product.image" :alt="product.name" />
+                </div>
                 <div>
                     <h1 class="font-display text-3xl font-bold">{{ product.name }}</h1>
                     <div class="mt-2 flex items-center gap-2 text-sm text-zinc-500">
@@ -81,6 +81,7 @@ import { catalogCategories } from '../data/navigation'
 import ProductCard from '../components/ui/ProductCard.vue'
 import { formatPrice } from '../utils/format'
 import { useBasketStore } from '../stores/basket'
+import ProductImage from '../components/ui/ProductImage.vue'
 
 const basket = useBasketStore()
 const qty = computed(() => (product.value ? basket.qtyOf(product.value.id) : 0))

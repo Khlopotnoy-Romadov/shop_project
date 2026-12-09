@@ -1,7 +1,8 @@
 <template>
     <RouterLink :to="'/product/' + product.id"
         class="block rounded-2xl border border-zinc-200 p-4 transition hover:border-brand-500 dark:border-white/10">
-        <div class="relative grid aspect-square place-items-center rounded-xl bg-zinc-100 text-5xl dark:bg-white/5">
+        <div class="relative aspect-square overflow-hidden rounded-xl bg-zinc-100 dark:bg-white/5">
+            <ProductImage :src="product.image" :alt="product.name" />
             <span v-if="badge"
                 class="absolute left-2 top-2 rounded-md bg-brand-500 px-2 py-0.5 text-xs font-semibold text-white">
                 {{ badge }}
@@ -21,14 +22,15 @@
 <script setup>
 import { computed } from 'vue'
 import { formatPrice } from '../../utils/format'
+import ProductImage from './ProductImage.vue'
 
 const props = defineProps({
-  product: { type: Object, required: true },
-  badge: { type: String, default: '' },
+    product: { type: Object, required: true },
+    badge: { type: String, default: '' },
 })
 
 const displayPrice = computed(() => {
-  const p = props.product.price
-  return typeof p === 'number' ? formatPrice(p) : p
+    const p = props.product.price
+    return typeof p === 'number' ? formatPrice(p) : p
 })
 </script>
