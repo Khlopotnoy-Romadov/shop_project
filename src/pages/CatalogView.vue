@@ -1,5 +1,5 @@
 <template>
-    <div v-motion :initial="{ opacity: 0 }" :visible="{ opacity: 1 }" :duration="400"
+    <div :initial="{ opacity: 0 }" :visible="{ opacity: 1 }" :duration="400"
         class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
         <h1 class="font-display text-3xl font-bold">{{ title }}</h1>
 

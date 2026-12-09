@@ -6,6 +6,9 @@ import ProductView from '../pages/ProductView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior(){
+    return {top: 0}
+  },
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/catalog/:category?', name: 'catalog', component: CatalogView },

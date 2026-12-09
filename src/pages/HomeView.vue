@@ -1,10 +1,12 @@
 <template>
-  <AboutSection />
-  <NewArrivalsSection />
-  <TopProductsSection />
-  <SetupsSection />
-  <ReviewsSection />
-  <NewsSection />
+  <div>
+    <AboutSection />
+    <NewArrivalsSection />
+    <TopProductsSection />
+    <SetupsSection />
+    <ReviewsSection />
+    <NewsSection />
+  </div>
 </template>
 
 <script setup>
