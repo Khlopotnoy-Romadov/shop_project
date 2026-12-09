@@ -7,6 +7,7 @@ import NewView from '../pages/NewView.vue'
 import CollectionsView from '../pages/CollectionsView.vue'
 import SetupBuilderView from '../pages/SetupBuilderView.vue'
 import SupportView from '../pages/SupportView.vue'
+import BasketView from '../pages/BasketView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -21,7 +22,8 @@ const router = createRouter({
     { path: '/collections', name: 'collections', component: CollectionsView },
     { path: '/setup-builder', name: 'setup-builder', component: SetupBuilderView },
     { path: '/support', name: 'support', component: SupportView },
-    { path: '/:pathMatch(.*)*', name: 'not-found', component: PlaceholderView }
+    { path: '/basket', name: 'basket', component: BasketView },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: PlaceholderView },
   ],
 })
 
