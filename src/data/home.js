@@ -1,9 +1,6 @@
-export const newArrivals = [
-  { id: 1, name: 'Мышь MG8', desc: 'Беспроводная, 8000 Гц', price: '10 530 ₽' },
-  { id: 2, name: 'Клавиатура Venom', desc: 'Магнитные переключатели', price: '12 516 ₽' },
-  { id: 3, name: 'Гарнитура Ushi Pro', desc: 'Виртуальный звук 7.1', price: '8 021 ₽' },
-  { id: 4, name: 'Ковёр Spectra XL', desc: '900×400 мм, RGB', price: '2 349 ₽' },
-]
+import { products }  from './products'
+
+export const newArrivals = products.filter((p) => p.isNew)
 
 export const topProducts = [
   { id: 1, name: 'Мышь K1ng 4K Pro', desc: '49 г, Pixart P3395', price: '6 269 ₽', rating: 4.9 },

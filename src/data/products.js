@@ -1,19 +1,19 @@
 export const products = [
   // мыши
-  { id: 1, name: 'Мышь MG8', desc: 'Беспроводная, 8000 Гц', price: 10530, category: 'mice', brand: 'Redragon', rating: 5.0, inStock: true },
+  { id: 1, name: 'Мышь MG8', desc: 'Беспроводная, 8000 Гц', price: 10530, category: 'mice', brand: 'Redragon', rating: 5.0, inStock: true, isNew: true },
   { id: 2, name: 'Мышь K1ng 4K Pro', desc: '49 г, Pixart P3395', price: 6269, category: 'mice', brand: 'Redragon', rating: 4.9, inStock: true },
   { id: 3, name: 'Мышь G Pro X', desc: 'Беспроводная, 25K DPI', price: 13990, category: 'mice', brand: 'Logitech', rating: 4.8, inStock: true },
   { id: 4, name: 'Мышь Viper V3', desc: 'Лёгкая, 8K Гц', price: 11990, category: 'mice', brand: 'Razer', rating: 4.7, inStock: false },
   // клавиатуры
-  { id: 5, name: 'Клавиатура Venom', desc: 'Магнитные переключатели', price: 12516, category: 'keyboards', brand: 'Redragon', rating: 4.9, inStock: true },
+  { id: 5, name: 'Клавиатура Venom', desc: 'Магнитные переключатели', price: 12516, category: 'keyboards', brand: 'Redragon', rating: 4.9, inStock: true, isNew: true },
   { id: 6, name: 'Клавиатура K632 Pro', desc: 'Hot-swap, RGB', price: 5890, category: 'keyboards', brand: 'Redragon', rating: 4.8, inStock: true },
   { id: 7, name: 'Клавиатура Alloy Origins', desc: 'Механика, RGB', price: 9490, category: 'keyboards', brand: 'HyperX', rating: 4.6, inStock: true },
   // гарнитуры
-  { id: 8, name: 'Гарнитура Ushi Pro', desc: 'Виртуальный звук 7.1', price: 8021, category: 'headsets', brand: 'Redragon', rating: 4.8, inStock: true },
+  { id: 8, name: 'Гарнитура Ushi Pro', desc: 'Виртуальный звук 7.1', price: 8021, category: 'headsets', brand: 'Redragon', rating: 4.8, inStock: true, isNew: true },
   { id: 9, name: 'Гарнитура Spectra Pro', desc: 'Драйверы 53 мм', price: 7495, category: 'headsets', brand: 'Redragon', rating: 4.9, inStock: true },
   { id: 10, name: 'Гарнитура Cloud III', desc: 'DTS, комфорт', price: 8990, category: 'headsets', brand: 'HyperX', rating: 4.7, inStock: false },
   // ковры
-  { id: 11, name: 'Ковёр Spectra XL', desc: '900×400 мм, RGB', price: 2349, category: 'mouse-pads', brand: 'Redragon', rating: 4.6, inStock: true },
+  { id: 11, name: 'Ковёр Spectra XL', desc: '900×400 мм, RGB', price: 2349, category: 'mouse-pads', brand: 'Redragon', rating: 4.6, inStock: true , isNew: true },
   { id: 12, name: 'Ковёр Flick XL', desc: 'Прошитый край', price: 1990, category: 'mouse-pads', brand: 'Redragon', rating: 4.5, inStock: true },
   // микрофоны
   { id: 13, name: 'Микрофон Seyfert GM100', desc: 'USB, кардиоида', price: 2876, category: 'microphones', brand: 'Redragon', rating: 4.7, inStock: true },
