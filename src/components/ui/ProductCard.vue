@@ -1,5 +1,5 @@
 <template>
-    <RouterLink to="/product/1"
+    <RouterLink :to="'/product/' + product.id"
         class="block rounded-2xl border border-zinc-200 p-4 transition hover:border-brand-500 dark:border-white/10">
         <div class="relative grid aspect-square place-items-center rounded-xl bg-zinc-100 text-5xl dark:bg-white/5">
             <span v-if="badge"
@@ -12,15 +12,23 @@
         <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{{ product.desc }}</p>
 
         <div class="mt-3 flex items-center justify-between">
-            <span class="font-display font-bold">{{ product.price }}</span>
+            <span class="font-display font-bold">{{ displayPrice }}</span>
             <span v-if="product.rating" class="text-sm text-zinc-500">★ {{ product.rating }}</span>
         </div>
     </RouterLink>
 </template>
 
 <script setup>
-defineProps({
-    product: { type: Object, required: true },
-    badge: { type: String, default: '' },
+import { computed } from 'vue'
+import { formatPrice } from '../../utils/format'
+
+const props = defineProps({
+  product: { type: Object, required: true },
+  badge: { type: String, default: '' },
+})
+
+const displayPrice = computed(() => {
+  const p = props.product.price
+  return typeof p === 'number' ? formatPrice(p) : p
 })
 </script>
