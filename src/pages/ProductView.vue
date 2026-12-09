@@ -37,7 +37,7 @@
 
                     <button type="button"
                         class="mt-8 w-full rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-                        :disabled="!product.inStock">
+                        :disabled="!product.inStock" @click="basket.add(product.id)">
                         {{ product.inStock ? 'В корзину' : 'Нет в наличии' }}
                     </button>
                 </div>
@@ -66,6 +66,9 @@ import { products } from '../data/products'
 import { catalogCategories } from '../data/navigation'
 import ProductCard from '../components/ui/ProductCard.vue'
 import { formatPrice } from '../utils/format'
+import { useBasketStore } from '../stores/basket'
+
+const basket = useBasketStore()
 
 const route = useRoute()
 
