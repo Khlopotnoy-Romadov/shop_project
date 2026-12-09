@@ -2,7 +2,7 @@
     <div :initial="{ opacity: 0 }" :visible="{ opacity: 1 }" :duration="400"
         class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
         <template v-if="product">
-            <RouterLink to="/catalog" class="text-sm text-zinc-500 hover:text-brand-500">← Назад в каталог</RouterLink>
+            <Breadcrumbs :crumbs="crumbs" />
 
             <div class="mt-6 grid gap-10 lg:grid-cols-2">
 
@@ -37,7 +37,7 @@
 
                     <button v-if="qty === 0" type="button"
                         class="mt-8 w-full rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-                        :disabled="!product.inStock" @click="basket.add(product.id)">
+                        :disabled="!product.inStock" @click="addToCart()">
                         {{ product.inStock ? 'В корзину' : 'Нет в наличии' }}
                     </button>
 
@@ -82,9 +82,27 @@ import ProductCard from '../components/ui/ProductCard.vue'
 import { formatPrice } from '../utils/format'
 import { useBasketStore } from '../stores/basket'
 import ProductImage from '../components/ui/ProductImage.vue'
+import { useToast } from '../composables/useToast'
+import Breadcrumbs from '../components/ui/Breadcrumbs.vue'
 
 const basket = useBasketStore()
 const qty = computed(() => (product.value ? basket.qtyOf(product.value.id) : 0))
+
+const toast = useToast()
+
+function addToCart() {
+  basket.add(product.value.id)
+  toast.show('Товар добавлен в корзину')
+}
+
+const crumbs = computed(() => {
+  if (!product.value) return []
+  return [
+    { label: 'Каталог', to: '/catalog' },
+    { label: categoryTitle.value, to: '/catalog/' + product.value.category },
+    { label: product.value.name },
+  ]
+})
 
 const route = useRoute()
 

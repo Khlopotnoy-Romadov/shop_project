@@ -1,6 +1,7 @@
 <template>
     <div :initial="{ opacity: 0 }" :visible="{ opacity: 1 }" :duration="400"
         class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+        <Breadcrumbs :crumbs="crumbs" />
         <h1 class="font-display text-3xl font-bold">{{ title }}</h1>
 
         <div class="mt-8 grid gap-8 lg:grid-cols-[240px_1fr]">
@@ -68,6 +69,7 @@ import { products } from '../data/products'
 import { catalogCategories } from '../data/navigation'
 import ProductCard from '../components/ui/ProductCard.vue'
 import { formatPrice } from '../utils/format'
+import Breadcrumbs from '../components/ui/Breadcrumbs.vue'
 
 const route = useRoute()
 
@@ -77,6 +79,14 @@ const categoryKey = (to) => to.split('/').pop()
 const title = computed(() => {
     const c = catalogCategories.find((c) => categoryKey(c.to) === activeCategory.value)
     return c ? c.title : 'Каталог'
+})
+
+const crumbs = computed(() => {
+  if (!activeCategory.value) return [{ label: 'Каталог' }]
+  return [
+    { label: 'Каталог', to: '/catalog' },
+    { label: title.value },
+  ]
 })
 
 const brands = computed(() => [...new Set(products.map((p) => p.brand))].sort())
