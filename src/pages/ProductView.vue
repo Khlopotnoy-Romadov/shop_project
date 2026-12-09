@@ -35,11 +35,25 @@
                         </div>
                     </dl>
 
-                    <button type="button"
+                    <button v-if="qty === 0" type="button"
                         class="mt-8 w-full rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                         :disabled="!product.inStock" @click="basket.add(product.id)">
                         {{ product.inStock ? 'В корзину' : 'Нет в наличии' }}
                     </button>
+
+                    <div v-else class="mt-8 flex items-center gap-3">
+                        <div
+                            class="flex items-center overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10">
+                            <button type="button"
+                                class="h-11 w-11 text-lg transition hover:bg-zinc-100 dark:hover:bg-white/5"
+                                @click="basket.dec(product.id)">−</button>
+                            <span class="w-12 text-center font-semibold">{{ qty }}</span>
+                            <button type="button"
+                                class="h-11 w-11 text-lg transition hover:bg-zinc-100 dark:hover:bg-white/5"
+                                @click="basket.inc(product.id)">+</button>
+                        </div>
+                        <span class="text-sm font-medium text-green-600 dark:text-green-400">В корзине</span>
+                    </div>
                 </div>
             </div>
 
@@ -69,6 +83,7 @@ import { formatPrice } from '../utils/format'
 import { useBasketStore } from '../stores/basket'
 
 const basket = useBasketStore()
+const qty = computed(() => (product.value ? basket.qtyOf(product.value.id) : 0))
 
 const route = useRoute()
 

@@ -22,6 +22,11 @@ export const useBasketStore = defineStore('basket', {
         .map((it) => ({ ...it, product: products.find((p) => p.id === it.productId) }))
         .filter((it) => it.product),
 
+    qtyOf: (state) => (productId) => {
+      const it = state.items.find((i) => i.productId === productId)
+      return it ? it.qty : 0
+    },
+
     totalQty: (state) => state.items.reduce((s, it) => s + it.qty, 0),
 
     total() {
@@ -45,7 +50,11 @@ export const useBasketStore = defineStore('basket', {
 
     dec(productId) {
       const it = this.items.find((i) => i.productId === productId)
-      if (it) it.qty = Math.max(1, it.qty - 1)
+      if (!it) return
+      it.qty--
+      if (it.qty <= 0) {
+        this.items = this.items.filter((i) => i.productId !== productId)
+      }
       this.persist()
     },
 

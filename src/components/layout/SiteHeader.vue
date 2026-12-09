@@ -32,6 +32,10 @@
       <div class="ml-auto flex items-center gap-1">
         <RouterLink to="/basket"
           class="hidden rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white sm:block">Корзина
+          <span v-if="basket.totalQty"
+            class="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-amber-600">
+            {{ basket.totalQty }}
+          </span>
         </RouterLink>
         <RouterLink to="/login"
           class="hidden rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white sm:block">Войти</RouterLink>
@@ -68,6 +72,10 @@
         class="block rounded-lg bg-amber-500 px-3 py-2.5 text-center text-sm font-semibold text-white"
         @click="menuOpen = false">
         Корзина
+        <span v-if="basket.totalQty"
+          class="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-amber-600">
+          {{ basket.totalQty }}
+        </span>
       </RouterLink>
 
       <RouterLink to="/login"
@@ -83,7 +91,9 @@
 import { ref } from 'vue'
 import { mainNav, catalogCategories } from '../../data/navigation'
 import ThemeToggle from './ThemeToggle.vue'
+import { useBasketStore } from '../../stores/basket'
 
+const basket = useBasketStore()
 const catalogOpen = ref(false)
 const menuOpen = ref(false)
 </script>
