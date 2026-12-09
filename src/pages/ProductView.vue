@@ -1,0 +1,88 @@
+<template>
+    <div v-motion :initial="{ opacity: 0 }" :visible="{ opacity: 1 }" :duration="400"
+        class="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+        <template v-if="product">
+            <RouterLink to="/catalog" class="text-sm text-zinc-500 hover:text-brand-500">← Назад в каталог</RouterLink>
+
+            <div class="mt-6 grid gap-10 lg:grid-cols-2">
+
+                <div class="grid aspect-square place-items-center rounded-3xl bg-zinc-100 text-[9rem] dark:bg-white/5">
+                    img</div>
+
+                <div>
+                    <h1 class="font-display text-3xl font-bold">{{ product.name }}</h1>
+                    <div class="mt-2 flex items-center gap-2 text-sm text-zinc-500">
+                        <span class="text-brand-500">★ {{ product.rating }}</span>
+                        <span>·</span>
+                        <span>{{ inStockLabel }}</span>
+                    </div>
+
+                    <p class="mt-4 font-display text-3xl font-bold">{{ formatPrice(product.price) }}</p>
+                    <p class="mt-4 text-zinc-600 dark:text-zinc-300">{{ product.desc }}</p>
+
+                    <dl class="mt-6 space-y-2 border-t border-zinc-200 pt-6 text-sm dark:border-white/10">
+                        <div class="flex justify-between gap-4">
+                            <dt class="text-zinc-500">Бренд</dt>
+                            <dd>{{ product.brand }}</dd>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <dt class="text-zinc-500">Категория</dt>
+                            <dd>{{ categoryTitle }}</dd>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <dt class="text-zinc-500">Наличие</dt>
+                            <dd>{{ inStockLabel }}</dd>
+                        </div>
+                    </dl>
+
+                    <button type="button"
+                        class="mt-8 w-full rounded-xl bg-brand-500 px-6 py-3 font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                        :disabled="!product.inStock">
+                        {{ product.inStock ? 'В корзину' : 'Нет в наличии' }}
+                    </button>
+                </div>
+            </div>
+
+            <section class="mt-16">
+                <h2 class="font-display text-2xl font-bold">Похожие товары</h2>
+                <div v-if="related.length" class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+                    <ProductCard v-for="p in related" :key="p.id" :product="p" />
+                </div>
+                <p v-else class="mt-6 text-zinc-500">Похожих товаров нет</p>
+            </section>
+        </template>
+
+        <div v-else class="py-24 text-center">
+            <h1 class="font-display text-2xl font-bold">Товар не найден</h1>
+            <RouterLink to="/catalog" class="mt-4 inline-block text-brand-500 hover:underline">В каталог</RouterLink>
+        </div>
+    </div>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { products } from '../data/products'
+import { catalogCategories } from '../data/navigation'
+import ProductCard from '../components/ui/ProductCard.vue'
+import { formatPrice } from '../utils/format'
+
+const route = useRoute()
+
+const product = computed(() => {
+    const id = Number(route.params.id)
+    return products.find((p) => p.id === id) || null
+})
+
+const inStockLabel = computed(() => (product.value?.inStock ? 'В наличии' : 'Нет в наличии'))
+
+const categoryTitle = computed(() => {
+    const c = catalogCategories.find((c) => c.to.endsWith('/' + product.value?.category))
+    return c ? c.title : product.value?.category || ''
+})
+
+const related = computed(() => {
+    if (!product.value) return []
+    return products.filter((p) => p.category === product.value.category && p.id !== product.value.id).slice(0, 4)
+})
+</script>
