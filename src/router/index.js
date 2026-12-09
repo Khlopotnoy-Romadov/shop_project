@@ -5,6 +5,7 @@ import CatalogView from '../pages/CatalogView.vue'
 import ProductView from '../pages/ProductView.vue'
 import NewView from '../pages/NewView.vue'
 import CollectionsView from '../pages/CollectionsView.vue'
+import SetupBuilderView from '../pages/SetupBuilderView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -17,6 +18,7 @@ const router = createRouter({
     { path: '/product/:id', name: 'product', component: ProductView },
     { path: '/new', name: 'new', component: NewView },
     { path: '/collections', name: 'collections', component: CollectionsView },
+    { path: '/setup-builder', name: 'setup-builder', component: SetupBuilderView },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: PlaceholderView }
   ],
 })
