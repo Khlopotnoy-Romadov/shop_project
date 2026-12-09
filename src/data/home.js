@@ -2,12 +2,7 @@ import { products }  from './products'
 
 export const newArrivals = products.filter((p) => p.isNew)
 
-export const topProducts = [
-  { id: 1, name: 'Мышь K1ng 4K Pro', desc: '49 г, Pixart P3395', price: '6 269 ₽', rating: 4.9 },
-  { id: 2, name: 'Клавиатура K632 Pro', desc: 'Hot-swap, RGB', price: '5 890 ₽', rating: 4.8 },
-  { id: 3, name: 'Гарнитура Spectra Pro', desc: 'Драйверы 53 мм', price: '7 495 ₽', rating: 4.9 },
-  { id: 4, name: 'Микрофон Seyfert GM100', desc: 'USB, кардиоида', price: '2 876 ₽', rating: 4.7 },
-]
+export const topProducts = products.filter((p) => p.isTop)
 
 export const setups = [
   { id: 1, name: 'Всё в белом', desc: 'Чистый светлый стол', price: '18 985 ₽' },
