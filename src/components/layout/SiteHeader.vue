@@ -9,18 +9,23 @@
 
       <!-- меню пк -->
       <nav class="hidden items-center gap-1 lg:flex">
-        <div class="relative">
+        <div class="relative" @mouseenter="catalogOpen = true" @mouseleave="catalogOpen = false">
           <button class="px-3 py-2 text-sm hover:text-brand-500" @click="catalogOpen = !catalogOpen">
             Каталог ▾
           </button>
-          <div v-if="catalogOpen"
-            class="absolute left-0 top-full mt-2 w-64 rounded-xl border border-zinc-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-graphite-800">
-            <RouterLink v-for="c in catalogCategories" :key="c.to" :to="c.to"
-              class="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-white/5"
-              @click="catalogOpen = false">
-              {{ c.title }}
-            </RouterLink>
-          </div>
+
+          <Transition name="cat">
+            <div v-if="catalogOpen" class="absolute left-0 top-full w-64 pt-2">
+              <div
+                class="rounded-xl border border-zinc-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-graphite-800">
+                <RouterLink v-for="c in catalogCategories" :key="c.to" :to="c.to"
+                  class="block rounded-lg px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-white/5"
+                  @click="catalogOpen = false">
+                  {{ c.title }}
+                </RouterLink>
+              </div>
+            </div>
+          </Transition>
         </div>
 
         <RouterLink v-for="item in mainNav" :key="item.to" :to="item.to" class="px-3 py-2 text-sm hover:text-brand-500">
@@ -97,3 +102,14 @@ const basket = useBasketStore()
 const catalogOpen = ref(false)
 const menuOpen = ref(false)
 </script>
+<style scoped>
+.cat-enter-active,
+.cat-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.cat-enter-from,
+.cat-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+</style>

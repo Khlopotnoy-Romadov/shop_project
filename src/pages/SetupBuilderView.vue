@@ -27,7 +27,9 @@
             :class="selected[step.key]?.id === p.id ? 'border-brand-500 ring-1 ring-brand-500' : 'border-zinc-200 hover:border-brand-500 dark:border-white/10'"
             @click="select(p)"
           >
-            <div class="grid aspect-square place-items-center rounded-xl bg-zinc-100 text-4xl dark:bg-white/5">🎮</div>
+            <div class="grid aspect-square place-items-center rounded-xl bg-zinc-100 text-4xl dark:bg-white/5">
+              <ProductImage :src="p.image" :alt="p.name" />
+            </div>
             <p class="mt-2 text-sm font-semibold">{{ p.name }}</p>
             <p class="text-sm text-brand-500">{{ formatPrice(p.price) }}</p>
           </button>
@@ -82,6 +84,7 @@ import { formatPrice } from '../utils/format'
 import { useBasketStore } from '../stores/basket'
 import { useToast } from '../composables/useToast'
 import { SET_DISCOUNT } from '../data/sets'
+import ProductImage from '../components/ui/ProductImage.vue'
 
 const steps = [
   { key: 'mice', label: 'Мышь' },
