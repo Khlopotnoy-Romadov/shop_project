@@ -1,0 +1,1 @@
+export const SET_DISCOUNT = 0.1 // скидка 10% за набор
