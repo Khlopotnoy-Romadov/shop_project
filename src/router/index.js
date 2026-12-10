@@ -9,6 +9,7 @@ import SetupBuilderView from '../pages/SetupBuilderView.vue'
 import SupportView from '../pages/SupportView.vue'
 import BasketView from '../pages/BasketView.vue'
 import LoginView from '../pages/LoginView.vue'
+import SetDetailView from '../pages/SetDetailView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -25,6 +26,7 @@ const router = createRouter({
     { path: '/support', name: 'support', component: SupportView },
     { path: '/basket', name: 'basket', component: BasketView },
     { path: '/login', name: 'login', component: LoginView },
+    { path: '/set/:id', name: 'set', component: SetDetailView },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: PlaceholderView },
   ],
 })

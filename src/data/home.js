@@ -4,13 +4,6 @@ export const newArrivals = products.filter((p) => p.isNew)
 
 export const topProducts = products.filter((p) => p.isTop)
 
-export const setups = [
-  { id: 1, name: 'Всё в белом', desc: 'Чистый светлый стол', price: '18 985 ₽' },
-  { id: 2, name: 'Для стрима', desc: 'Без лишних проводов', price: '27 496 ₽' },
-  { id: 3, name: 'Для CS2', desc: 'Скорость и тишина', price: '29 351 ₽' },
-  { id: 4, name: 'Без RGB', desc: 'Строгий стол', price: '24 667 ₽' },
-]
-
 export const reviews = [
   { id: 1, name: 'Ксения', product: 'Hades', text: 'Клавиатура супер: красивая, удобная, нареканий нет.', rating: 5 },
   { id: 2, name: 'Наталья', product: 'Anvil', text: 'Колонки дают чистый объёмный звук, довольна.', rating: 5 },
